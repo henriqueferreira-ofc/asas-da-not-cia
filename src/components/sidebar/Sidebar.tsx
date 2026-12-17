@@ -6,6 +6,7 @@ import { useUpcomingEventos } from "@/hooks/useEventos";
 import { useNoticiasByCategory, useMostViewedNoticias } from "@/hooks/useNoticias";
 import { useSiteSettingsMap } from "@/hooks/useSiteSettings";
 import { getPortalUrl } from "@/lib/portal-link";
+import { openPortal } from "@/lib/aafab-home";
 
 // Format view count for display
 const formatViewCount = (count: number): string => {
@@ -40,6 +41,7 @@ export function Sidebar() {
           </p>
           <a
             href={portalUrl}
+            onClick={openPortal}
             target="_top"
             className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-bold text-accent-foreground transition-all duration-200 hover:brightness-110"
           >

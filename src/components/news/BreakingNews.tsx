@@ -1,7 +1,7 @@
 import { AlertCircle, Radio } from "lucide-react";
 import { useSiteSetting } from "@/hooks/useSiteSettings";
 
-const DEFAULT_TEXT = "FAB realiza maior exercício de defesa aérea da história • Ministro da Defesa anuncia novos investimentos em tecnologia militar • AAFAB completa 25 anos de atuação institucional • Brasil assina acordo de cooperação em defesa com países do BRICS";
+const DEFAULT_TEXT = "Bem-vindo ao Asas da Notícia • Informações da AAFAB para os associados";
 
 export function BreakingNews() {
   const { data: setting } = useSiteSetting("breaking_news_text");
