@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ScrollToTop } from "@/components/common/ScrollToTop";
+import { AafabBridge } from "@/components/common/AafabBridge";
 import { Loader2 } from "lucide-react";
 
 // Lazy project pages
@@ -103,6 +104,7 @@ const App = () => (
         }}
       >
         <ScrollToTop />
+        <AafabBridge onReady={prefetchNoticia} />
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Index />} />

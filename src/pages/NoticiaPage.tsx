@@ -63,7 +63,7 @@ const renderTextWithLinks = (text: string) => {
 
 const NoticiaPage = () => {
   const { id } = useParams<{ id: string }>();
-  const { data: noticia, isLoading, error } = useNoticia(id);
+  const { data: noticia, isLoading, error } = useNoticia(id, { fromList: true });
   const { data: relatedNoticias } = useRelatedNoticias(id, noticia?.category, 3);
   const incrementViewCount = useIncrementViewCount();
 

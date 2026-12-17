@@ -97,8 +97,18 @@ export function useRecentAdminNoticias(limit = 5) {
 }
 
 // Fetch single news by ID
-export function useNoticia(id: string | undefined) {
+// Com fromList, mostra na hora a notícia que já veio em uma lista e a atualiza em seguida.
+// O formulário do painel não usa, para editar sempre a versão do banco.
+export function useNoticia(id: string | undefined, { fromList = false } = {}) {
+  const queryClient = useQueryClient();
   return useQuery({
+    placeholderData: fromList
+      ? () =>
+          queryClient
+            .getQueriesData<Noticia[]>({ queryKey: ['noticias'] })
+            .flatMap(([, rows]) => (Array.isArray(rows) ? rows : []))
+            .find((row) => row.id === id && row.published && typeof row.content === 'string')
+      : undefined,
     queryKey: ['noticias', id],
     queryFn: async () => {
       if (!id) return null;

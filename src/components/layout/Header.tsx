@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, Menu, X, ChevronDown, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InlineSearch } from "@/components/common/InlineSearch";
 import { PrefetchLink } from "@/components/common/PrefetchLink";
 import { useSiteSettingsMap } from "@/hooks/useSiteSettings";
 import { getPortalUrl } from "@/lib/portal-link";
-import { AAFAB_HOME_URL, backToAafab } from "@/lib/aafab-home";
+import { AAFAB_HOME_URL, backToAafab, openPortal, tellAafab } from "@/lib/aafab-home";
 import {
   prefetchSobre,
   prefetchAjudeNos,
@@ -28,6 +28,9 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { data: settingsMap } = useSiteSettingsMap();
   const portalUrl = getPortalUrl(settingsMap);
+
+  // Com o cabeçalho na tela, a página já está montada.
+  useEffect(() => tellAafab("pronto"), []);
 
   const currentDate = new Date().toLocaleDateString("pt-BR", {
     weekday: "long",
@@ -134,6 +137,7 @@ export function Header() {
               <li className="ml-auto flex items-center">
                 <a
                   href={portalUrl}
+                  onClick={openPortal}
                   target="_top"
                   className="group inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-bold uppercase tracking-wider text-accent-foreground shadow-md shadow-accent/30 ring-1 ring-accent-foreground/15 transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-lg"
                 >
@@ -178,6 +182,7 @@ export function Header() {
                 <li className="pt-2">
                   <a
                     href={portalUrl}
+                  onClick={openPortal}
                     target="_top"
                     className="flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-bold uppercase tracking-wide text-accent-foreground shadow-md ring-1 ring-accent-foreground/15"
                   >
