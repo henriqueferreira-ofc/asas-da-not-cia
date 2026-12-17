@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Menu, X, ChevronDown, UserRound } from "lucide-react";
+import { ArrowLeft, Menu, X, ChevronDown, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { InlineSearch } from "@/components/common/InlineSearch";
 import { PrefetchLink } from "@/components/common/PrefetchLink";
 import { useSiteSettingsMap } from "@/hooks/useSiteSettings";
 import { getPortalUrl } from "@/lib/portal-link";
+import { AAFAB_HOME_URL, backToAafab } from "@/lib/aafab-home";
 import {
   prefetchSobre,
   prefetchAjudeNos,
@@ -40,8 +41,17 @@ export function Header() {
       {/* Top bar */}
       <div className="border-b border-primary-foreground/10">
         <div className="container flex items-center justify-between py-2 text-sm text-primary-foreground/80">
-          <div className="flex items-center gap-4">
-            <span className="capitalize">{currentDate}</span>
+          <div className="flex min-w-0 items-center gap-4">
+            <a
+              href={AAFAB_HOME_URL}
+              target="_top"
+              onClick={backToAafab}
+              className="group inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full bg-primary-foreground/10 px-4 font-semibold text-primary-foreground ring-1 ring-primary-foreground/20 transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
+              Voltar para a AAFAB
+            </a>
+            <span className="hidden truncate capitalize sm:inline">{currentDate}</span>
           </div>
           <div className="hidden md:flex items-center gap-6">
             <PrefetchLink
